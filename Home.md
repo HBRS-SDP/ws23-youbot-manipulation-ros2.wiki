@@ -23,7 +23,7 @@ Use Ubuntu: 22.04 and ROS2 Rolling as base
 * `colcon build --executor sequential --parallel-workers 4`
 * `export ROBOT=youbot-brsu-2`
 * `source install/local_setup.bash`
-### 7. Run below command:
+### 7. Launch youBot bringup:
 * `ros2 launch mir_bringup view_youbot.launch.py`
 ### 8. In another terminal, run below commands
 * `. /opt/ros/rolling/setup.sh`
