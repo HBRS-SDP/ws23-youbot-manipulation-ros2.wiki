@@ -108,6 +108,41 @@ sudo ldconfig
 ```
 sudo apt install ros-rolling-kdl-parser
 ```
+### 2.5. Defining new message types - Action Server
+* Navigate to _**mas_industrial_robotics\mir_interfaces\mir_manipulation**_
+* Create a new folder named `action` and open it.
+
+* Create a file with name: `CartesianCoordinates.action`, with the contents as:
+```
+# Request
+geometry_msgs/PoseStamped cartesian_coodinates
+---
+# Result
+bool cartesian_pose_reached
+---
+# Feedback
+string message
+```
+* Create a file with name: `MoveToJointAngles.action`, with the contents as:
+```
+# Request
+brics_actuator/JointPositions joint_positions_setpoint
+---
+# Result
+bool joint_postions_reached
+---
+# Feedback
+string message
+```
+* Open the CMakeLists of _**mir_interface**_ directory, add the below lines to the _**set(manipulation_msg_files)**_ attribute:
+```
+  "mir_manipulation/action/MoveToJointAngles.action"
+  "mir_manipulation/action/CartesianCoordinates.action"
+```
+* Rebuild colcon with select package - _**mir_interfaces**_ : 
+```
+colcon build --packages-select mir_interfaces
+```
 
 # 3. Using the Package and interacting with the Software
 * In this step, you would be running the commands to use the customised package for various user stories. 
