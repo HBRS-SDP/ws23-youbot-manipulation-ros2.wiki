@@ -1,59 +1,60 @@
 Welcome to the ws23-youbot-manipulation-ros2 wiki!
-# Workspace setup:
+# 1. Workspace setup:
 * Using Ubuntu: 22.04 (Jammy) and ROS2 Rolling as base. In this step you are going to setup a new workspace and install required dependencies to be able to simulate the youBot and move it using joint state publisher GUI.
-## 1. Execute below commands to install dependencies
+### 1.1. Execute below commands to install dependencies
 ```
 apt update
 apt install gedit python3-pip ros-rolling-twist-mux ros-rolling-moveit ros-rolling-urg-node 
 apt install ros-rolling-ros2-control ros-rolling-joint-state-publisher-gui
 ```
-## 2. Install specified version of pip
+### 1.2. Install specified version of pip
 ```
 pip install setuptools==58.2.0
 ```
-## 3. Create a new workspace
+### 1.3. Create a new workspace
 ```
 mkdir -p /home/mir/src && cd /home/mir/src
 ```
-## 4. Clone ROS packages
+### 1.4. Clone ROS packages
 ```
 git clone -b rolling https://github.com/b-it-bots/mas_industrial_robotics
 git clone -b ros2 https://github.com/mas-group/brics_actuator.git
-git clone -b foxy-devel https://github.com/mas-group/youbot_description.git
+git clone -b rolling-devel https://github.com/mas-group/youbot_description.git
 git clone -b foxy-devel https://github.com/mas-group/youbot_driver.git
 git clone -b foxy-devel https://github.com/mas-group/youbot_driver_ros_interface.git
+git clone -b b-it-bots https://github.com/b-it-bots/orocos_kinematics_dynamics.git
 ```
-## 5. Source your ROS distibution
+### 1.5. Source your ROS distibution
 ```
 . /opt/ros/rolling/setup.sh
 cd /home/mir
 ```
-## 6. Build your colcon environment
+### 1.6. Build your colcon environment
 ```
 colcon build --executor sequential --parallel-workers 4
 export ROBOT=youbot-brsu-2
 source install/local_setup.bash
 ```
-## 7. Launch youBot bringup:
+### 1.7. Launch youBot bringup:
 ```
 ros2 launch mir_bringup view_youbot.launch.py
 ```
-## 8. In another terminal, run below commands
+### 1.8. In another terminal, run below commands
 ```
 source /opt/ros/rolling/setup.sh
 source /home/mir/install/local_setup.bash
 rviz2
 ```
-## 9. Load rviz_conf into rviz
+### 1.9. Load rviz_conf into rviz
 
 * Workspace setup is completed, you should be able to see the youBot model now and control it with joint state publisher GUI
 
 [![Screenshot-2023-10-28-112119.png](https://i.postimg.cc/bNQbDSXp/Screenshot-2023-10-28-112119.png)](https://postimg.cc/dLVDg1tx)
 ***
 
-# Installation of the customized package:
-* In this step, you are installing the customized package for youBot manipulation and config your system in a way that makes you able to control the real robot's arm.
-## 1. Clone the customized package from GitHub
+# 2. Installation of the customized package:
+* In this step, you are installing the customized package for youBot manipulation and configuring your system in a way that makes you able to control the real robot's arm using this customized package.
+### 2.1. Clone the customized package from GitHub in your youBot workspace
 ```
 git clone https://github.com/HBRS-SDP/ws23-youbot-manipulation-ros2.git
 ```
@@ -69,7 +70,7 @@ source install/local_setup.bash
 ```
 sudo setcap cap_net_raw+ep install/mir_youbot_manipulation/lib/mir_youbot_manipulation/youbot_manipulation
 ```
-## 2. Connect the ethernet cable to the youBot
+### 2.2. Connect the ethernet cable to the youBot
 * There are two options:
     1. Connect the ethernet cable directly to the base
     2. Connect the ethernet cable to youBot's arm
@@ -89,7 +90,7 @@ gedit youbot-manipulator.cfg
 * Modify `youbot_manipulator.cfg` according to:
   1. If ethernet cable is connected directly to the base controller, joint ids should start from 5 to 9
   2. If ethernet cable is connected to the arm, joint ids should start from 1 to 5
-## 3. Edit ROS config file
+### 2.3. Edit ROS config file (one-time activity)
 ```
 gedit /etc/ld.so.conf.d/ros.conf
 ```
@@ -103,9 +104,51 @@ gedit /etc/ld.so.conf.d/ros.conf
 ```
 sudo ldconfig
 ```
-## 4. Run your package
+### 2.4. Installing KDL parser for ROS rolling
 ```
-ros2 run mir_youbot_manipulation youbot-manipulation
+sudo apt install ros-rolling-kdl-parser
 ```
 
-* At this step, you should be able to see the youBot's arm movement.
+# 3. Using the Package and interacting with the Software
+* In this step, you would be running the commands to use the customised package for various user stories. 
+### 3.1. User-story 1 - Move arm to given joint angles using youBot driver interface.
+* Open the _cloned youbot workspace_ (1.3) and source ROS rolling in three terminals 
+* Make sure to be in _development_ branch of the project. Use _**git checkout development**_
+* In first terminal, to run the customized package: 
+```
+colcon build --packages-select mir_youbot_manipulation
+source install/local_setup.bash
+ros2 run mir_youbot_manipulation youbot_manipulation
+```
+* In the second terminal, to run the ROS lifecycle node:
+```
+source install/local_setup.bash
+ros2 run lifecycle_controller lifecycle_controller --ros-args -p lc_name:=youbot_manipulation_node
+```
+* In the third terminal, to provide joint angles input (you change the input joint angle values in degrees in the 'value' section of the below command):
+```
+ros2 action send_goal /youbot_manipulation_node/joint_angles mir_interfaces/action/MoveToJointAngles '{ "joint_positions_setpoint": { "positions": [
+    { "joint_uri": "arm_joint_1", "value": 0.0 },
+    { "joint_uri": "arm_joint_2", "value": 0.0 },
+    { "joint_uri": "arm_joint_3", "value": 0.0 },
+    { "joint_uri": "arm_joint_4", "value": 0.0 },
+    { "joint_uri": "arm_joint_5", "value": 0.0 }
+  ] } }'
+```
+At this step, you should be able to see the youBot's arm movement to the desired joint angles.
+
+### 3.2. User-story 2 - Move the arm to a given pose either by performing IK.
+* Open the _cloned youbot workspace_ (1.3) and source ROS rolling in three terminals 
+* Make sure to be in _**Feature/US2**_ branch of the project. Use _**git checkout Feature/US2**_
+* In first terminal, to run the customized package: 
+```
+colcon build --packages-select mir_youbot_manipulation
+source install/local_setup.bash
+ros2 run mir_youbot_manipulation youbot_manipulation
+```
+* In the second terminal, to run the ROS lifecycle node:
+```
+source install/local_setup.bash
+ros2 run lifecycle_controller lifecycle_controller --ros-args -p lc_name:=youbot_manipulation_node
+```
+* In the third terminal, to provide pose as input : (WIP)
