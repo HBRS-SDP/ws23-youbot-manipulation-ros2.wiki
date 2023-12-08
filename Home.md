@@ -99,6 +99,8 @@ gedit /etc/ld.so.conf.d/ros.conf
 ```
 /opt/ros/rolling/lib
 /opt/ros/rolling/lib/x86_64-linux-gnu
+~your_workspace_path~/install/mir_interfaces/lib
+~your_workspace_path~/install/brics_actuator/lib
 ```
 * Execute this command:
 ```
