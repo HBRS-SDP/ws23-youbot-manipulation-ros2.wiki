@@ -109,7 +109,7 @@ sudo ldconfig
 sudo apt install ros-rolling-kdl-parser
 ```
 ### 2.5. Defining new message types - Action Server
-* Navigate to _**mas_industrial_robotics\mir_interfaces\mir_manipulation**_
+* Navigate to _**mas_industrial_robotics/mir_interfaces/mir_manipulation**_
 * Create a new folder named `action` and open it.
 
 * Create a file with name: `CartesianCoordinates.action`, with the contents as:
