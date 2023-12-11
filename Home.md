@@ -155,7 +155,7 @@ colcon build --packages-select mir_interfaces
 ```
 colcon build --packages-select mir_youbot_manipulation
 source install/local_setup.bash
-ros2 run mir_youbot_manipulation youbot_manipulation
+ros2 launch mir_youbot_manipulation mir_youbot_manipulation.launch.py
 ```
 * In the second terminal, to run the ROS lifecycle node:
 ```
@@ -164,6 +164,9 @@ ros2 run lifecycle_controller lifecycle_controller --ros-args -p lc_name:=youbot
 ```
 * In the third terminal, to provide joint angles input (you change the input joint angle values in the 'value' section of the below command, is 2 examples):
 ```
+source install/local_setup.bash
+
+
 ros2 action send_goal /youbot_manipulation_node/joint_angles mir_interfaces/action/MoveToJointAngles '{ "joint_positions_setpoint": { "positions": [
     { "joint_uri": "arm_joint_1", "unit":"rad", "value": 0.0 },
     { "joint_uri": "arm_joint_2", "unit":"rad", "value": 0.5 },
@@ -190,7 +193,7 @@ At this step, you should be able to see the youBot's arm movement to the desired
 ```
 colcon build --packages-select mir_youbot_manipulation
 source install/local_setup.bash
-ros2 run mir_youbot_manipulation youbot_manipulation
+ros2 launch mir_youbot_manipulation mir_youbot_manipulation.launch.py
 ```
 * In the second terminal, to run the ROS lifecycle node:
 ```
