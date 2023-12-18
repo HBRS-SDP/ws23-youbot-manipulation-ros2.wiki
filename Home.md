@@ -162,12 +162,11 @@ ros2 launch mir_youbot_manipulation mir_youbot_manipulation.launch.py
 source install/local_setup.bash
 ros2 run lifecycle_controller lifecycle_controller --ros-args -p lc_name:=youbot_manipulation_node
 ```
-* In the third terminal, to provide joint angles input (you change the input joint angle values in the 'value' section of the below command, is 2 examples):
+* In the third terminal, to provide joint angles input (you change the input joint angle values in the 'value' section of the below command, is 2 examples for input being in radians or in degrees):
 ```
 source install/local_setup.bash
 
-
-ros2 action send_goal /youbot_manipulation_node/joint_angles mir_interfaces/action/MoveToJointAngles '{ "joint_positions_setpoint": { "positions": [
+ros2 action send_goal /youbot_manipulation_node/joint_angles mir_interfaces/action/MoveToJointAngles '{ "joint_positions": { "positions": [
     { "joint_uri": "arm_joint_1", "unit":"rad", "value": 0.0 },
     { "joint_uri": "arm_joint_2", "unit":"rad", "value": 0.5 },
     { "joint_uri": "arm_joint_3", "unit":"rad", "value": 0.5 },
@@ -176,7 +175,7 @@ ros2 action send_goal /youbot_manipulation_node/joint_angles mir_interfaces/acti
   ] } }'
 
 
-ros2 action send_goal /youbot_manipulation_node/joint_angles mir_interfaces/action/MoveToJointAngles '{ "joint_positions_setpoint": { "positions": [
+ros2 action send_goal /youbot_manipulation_node/joint_angles mir_interfaces/action/MoveToJointAngles '{ "joint_positions": { "positions": [
     { "joint_uri": "arm_joint_1", "unit":"deg", "value": 10.0 },
     { "joint_uri": "arm_joint_2", "unit":"deg", "value": 10.0 },
     { "joint_uri": "arm_joint_3", "unit":"deg", "value": 10.0 },
@@ -200,4 +199,11 @@ ros2 launch mir_youbot_manipulation mir_youbot_manipulation.launch.py
 source install/local_setup.bash
 ros2 run lifecycle_controller lifecycle_controller --ros-args -p lc_name:=youbot_manipulation_node
 ```
-* In the third terminal, to provide pose as input : (WIP)
+* In the third terminal, to provide pose as input (you change the input pose and orientation values as shown in the below commands):
+```
+source install/local_setup.bash
+
+ros2 action send_goal /youbot_manipulation_node/cartesian_pose mir_interfaces/action/MoveToCartesianPose "{cartesian_coordinates: {pose: {position: {x: 0.0, y: 0.0, z: 0.0}, orientation: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}}}}"
+
+ros2 action send_goal /youbot_manipulation_node/cartesian_pose mir_interfaces/action/MoveToCartesianPose "{cartesian_coordinates: {pose: {position: {x: 0.25732, y: 0.0849215, z: 0.2807}, orientation: {x: 0.845497, y: 0.187442, z: 0.495722, w: -0.0652631}}}}"
+```
