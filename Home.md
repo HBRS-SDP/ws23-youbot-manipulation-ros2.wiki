@@ -147,7 +147,7 @@ colcon build --packages-select mir_interfaces
 ```
 
 # 3. Using the Package and interacting with the Software
-* In this step, you would be running the commands to use the customised package for various user stories. 
+ In this step, you would be running the commands to use the customised package for various user stories. 
 ### 3.1. User-story 1 - Move arm to given joint angles using youBot driver interface.
 * Open the _cloned youbot workspace_ (1.3) and source ROS rolling in three terminals 
 * Make sure to be in _development_ branch of the project. Use _**git checkout development**_
@@ -206,4 +206,20 @@ source install/local_setup.bash
 ros2 action send_goal /youbot_manipulation_node/cartesian_pose mir_interfaces/action/MoveToCartesianPose "{cartesian_coordinates: {pose: {position: {x: 0.0, y: 0.0, z: 0.0}, orientation: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}}}}"
 
 ros2 action send_goal /youbot_manipulation_node/cartesian_pose mir_interfaces/action/MoveToCartesianPose "{cartesian_coordinates: {pose: {position: {x: 0.25732, y: 0.0849215, z: 0.2807}, orientation: {x: 0.845497, y: 0.187442, z: 0.495722, w: -0.0652631}}}}"
+```
+### 3.3. User-story 3 - Move the arm to a given pose by velocity control.
+* Open the _cloned youbot workspace_ (1.3) and source ROS rolling in three terminals 
+* Make sure to be in _development_ branch of the project. Use _**git checkout development**_
+* In first terminal, to run the customized package: 
+```
+colcon build --packages-select mir_youbot_manipulation
+source install/local_setup.bash
+ros2 launch mir_youbot_manipulation mir_youbot_manipulation.launch.py
+```
+* In the second terminal, to run the ROS lifecycle node:
+```
+source install/local_setup.bash
+ros2 run lifecycle_controller lifecycle_controller --ros-args -p lc_name:=youbot_manipulation_node
+```
+* In the third terminal, to provide 
 ```
