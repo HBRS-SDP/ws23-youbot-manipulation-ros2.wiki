@@ -136,10 +136,23 @@ bool joint_postions_reached
 # Feedback
 string message
 ```
+* Create a file with name: `MoveUsingJointVelocities.action`, with the contents as:
+```
+# Request
+geometry_msgs/PoseStamped cartesian_pose
+---
+# Result
+bool cartesian_pose_reached
+---
+# Feedback
+string message
+```
 * Open the CMakeLists of _**mir_interface**_ directory, add the below lines to the _**set(manipulation_msg_files)**_ attribute:
 ```
   "mir_manipulation/action/MoveToJointAngles.action"
   "mir_manipulation/action/CartesianCoordinates.action"
+  "mir_manipulation/action/MoveUsingJointVelocities.action"
+
 ```
 * Rebuild colcon with select package - _**mir_interfaces**_ : 
 ```
@@ -149,12 +162,13 @@ colcon build --packages-select mir_interfaces
 # 3. Using the Package and interacting with the Software
  In this step, you would be running the commands to use the customised package for various user stories. 
 ### 3.1. User-story 1 - Move arm to given joint angles using youBot driver interface.
-* Open the _cloned youbot workspace_ (1.3) and source ROS rolling in three terminals 
-* Make sure to be in _development_ branch of the project. Use _**git checkout development**_
+* Open the _cloned youbot workspace_ (1) with the installed packages and changes (2) and source ROS rolling in three terminals 
+* Make sure to be in _**main**_ branch of the project. Use _**git checkout main**_
 * In first terminal, to run the customized package: 
 ```
 colcon build --packages-select mir_youbot_manipulation
 source install/local_setup.bash
+sudo setcap cap_net_raw+ep install/mir_youbot_manipulation/lib/mir_youbot_manipulation/youbot_manipulation
 ros2 launch mir_youbot_manipulation mir_youbot_manipulation.launch.py
 ```
 * In the second terminal, to run the ROS lifecycle node:
@@ -185,13 +199,14 @@ ros2 action send_goal /youbot_manipulation_node/joint_angles mir_interfaces/acti
 ```
 At this step, you should be able to see the youBot's arm movement to the desired joint angles.
 
-### 3.2. User-story 2 - Move the arm to a given pose either by performing IK.
-* Open the _cloned youbot workspace_ (1.3) and source ROS rolling in three terminals 
-* Make sure to be in _**Feature/US2**_ branch of the project. Use _**git checkout Feature/US2**_
+### 3.2. User-story 2 - Move the arm to a given pose by performing IK.
+* Open the _cloned youbot workspace_ (1) with the installed packages and changes (2) and source ROS rolling in three terminals 
+* Make sure to be in _**main**_ branch of the project. Use _**git checkout main**_
 * In first terminal, to run the customized package: 
 ```
 colcon build --packages-select mir_youbot_manipulation
 source install/local_setup.bash
+sudo setcap cap_net_raw+ep install/mir_youbot_manipulation/lib/mir_youbot_manipulation/youbot_manipulation
 ros2 launch mir_youbot_manipulation mir_youbot_manipulation.launch.py
 ```
 * In the second terminal, to run the ROS lifecycle node:
@@ -208,12 +223,13 @@ ros2 action send_goal /youbot_manipulation_node/cartesian_pose mir_interfaces/ac
 ros2 action send_goal /youbot_manipulation_node/cartesian_pose mir_interfaces/action/MoveToCartesianPose "{cartesian_coordinates: {pose: {position: {x: 0.25732, y: 0.0849215, z: 0.2807}, orientation: {x: 0.845497, y: 0.187442, z: 0.495722, w: -0.0652631}}}}"
 ```
 ### 3.3. User-story 3 - Move the arm to a given pose by velocity control.
-* Open the _cloned youbot workspace_ (1.3) and source ROS rolling in three terminals 
-* Make sure to be in _development_ branch of the project. Use _**git checkout development**_
+* Open the _cloned youbot workspace_ (1) with the installed packages and changes (2) and source ROS rolling in three terminals 
+* Make sure to be in _**main**_ branch of the project. Use _**git checkout main**_
 * In first terminal, to run the customized package: 
 ```
 colcon build --packages-select mir_youbot_manipulation
 source install/local_setup.bash
+sudo setcap cap_net_raw+ep install/mir_youbot_manipulation/lib/mir_youbot_manipulation/youbot_manipulation
 ros2 launch mir_youbot_manipulation mir_youbot_manipulation.launch.py
 ```
 * In the second terminal, to run the ROS lifecycle node:
@@ -221,5 +237,11 @@ ros2 launch mir_youbot_manipulation mir_youbot_manipulation.launch.py
 source install/local_setup.bash
 ros2 run lifecycle_controller lifecycle_controller --ros-args -p lc_name:=youbot_manipulation_node
 ```
-* In the third terminal, to provide 
+* In the third terminal, provide cartesian pose using action server MoveUsingJointVelocities:
+
+source install/local_setup.bash
+
+ros2 action send_goal /youbot_manipulation_node/joint_velocities mir_interfaces/action/MoveUsingJointVelocities "{cartesian_pose: {pose: {position: {x: 0.309412, y: 0.100961, z: 0.15903}, orientation: {x: 0.939726, y: 0.200296, z: 0.274782, w: -0.0359243}}}}"
+
+ros2 action send_goal /youbot_manipulation_node/joint_velocities mir_interfaces/action/MoveUsingJointVelocities "{cartesian_pose: {pose: {position: {x: 0.289579, y: 0.145087, z: 0.395511}, orientation: {x: 0.547089, y: 0.139695, z: 0.799678, w: -0.204191}}}}"
 ```
