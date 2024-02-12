@@ -176,6 +176,10 @@ ros2 launch mir_youbot_manipulation mir_youbot_manipulation.launch.py
 source install/local_setup.bash
 ros2 run lifecycle_controller lifecycle_controller --ros-args -p lc_name:=youbot_manipulation_node
 ```
+Once the lifecycle node is setup, user `Ctrl+Shift+C` for _**CALIBRATION**_ of the youBot arm.
+After that use `Ctrl+Shift+A` for activation of _**CONFIGURE**_ node.
+(the Lifecycle Controller waits for _10 seconds_, for completion of calibration, otherwise node might exit, and re-run of the node is recommended)
+ 
 * In the third terminal, to provide joint angles input (you change the input joint angle values in the 'value' section of the below command, is 2 examples for input being in radians or in degrees) using action server `MoveToJointAngles`:
 ```
 source install/local_setup.bash
@@ -214,6 +218,10 @@ ros2 launch mir_youbot_manipulation mir_youbot_manipulation.launch.py
 source install/local_setup.bash
 ros2 run lifecycle_controller lifecycle_controller --ros-args -p lc_name:=youbot_manipulation_node
 ```
+Once the lifecycle node is setup, user `Ctrl+Shift+C` for _**CALIBRATION**_ of the youBot arm.
+After that use `Ctrl+Shift+A` for activation of _**CONFIGURE**_ node.
+(the Lifecycle Controller waits for _10 seconds_, for completion of calibration, otherwise node might exit, and re-run of the node is recommended)
+
 * In the third terminal, to provide pose as input (you change the input pose and orientation values as shown in the below commands), using action server `MoveToCartesianPose`:
 ```
 source install/local_setup.bash
@@ -222,6 +230,8 @@ ros2 action send_goal /youbot_manipulation_node/cartesian_pose mir_interfaces/ac
 
 ros2 action send_goal /youbot_manipulation_node/cartesian_pose mir_interfaces/action/MoveToCartesianPose "{cartesian_coordinates: {pose: {position: {x: 0.25732, y: 0.0849215, z: 0.2807}, orientation: {x: 0.845497, y: 0.187442, z: 0.495722, w: -0.0652631}}}}"
 ```
+At this step, you should be able to see the youBot's arm movement to the desired cartesian pose.
+
 ### 3.3. User-story 3 - Move the arm to a given pose by velocity control.
 * Open the _cloned youbot workspace_ (1) with the installed packages and changes (2) and source ROS rolling in three terminals 
 * Make sure to be in `main` branch of the project. Use `git checkout main`
@@ -237,6 +247,10 @@ ros2 launch mir_youbot_manipulation mir_youbot_manipulation.launch.py
 source install/local_setup.bash
 ros2 run lifecycle_controller lifecycle_controller --ros-args -p lc_name:=youbot_manipulation_node
 ```
+Once the lifecycle node is setup, user `Ctrl+Shift+C` for _**CALIBRATION**_ of the youBot arm.
+After that use `Ctrl+Shift+A` for activation of _**CONFIGURE**_ node.
+(the Lifecycle Controller waits for _10 seconds_, for completion of calibration, otherwise node might exit, and re-run of the node is recommended)
+
 * In the third terminal, provide cartesian pose using action server `MoveUsingJointVelocities`:
 ```
 source install/local_setup.bash
@@ -245,3 +259,4 @@ ros2 action send_goal /youbot_manipulation_node/joint_velocities mir_interfaces/
 
 ros2 action send_goal /youbot_manipulation_node/joint_velocities mir_interfaces/action/MoveUsingJointVelocities "{cartesian_pose: {pose: {position: {x: 0.289579, y: 0.145087, z: 0.395511}, orientation: {x: 0.547089, y: 0.139695, z: 0.799678, w: -0.204191}}}}"
 ```
+At this step, you should be able to see the youBot's arm movement to the desired cartesian pose using velocity control.
