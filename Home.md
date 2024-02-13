@@ -176,8 +176,8 @@ ros2 launch mir_youbot_manipulation mir_youbot_manipulation.launch.py
 source install/local_setup.bash
 ros2 run lifecycle_controller lifecycle_controller --ros-args -p lc_name:=youbot_manipulation_node
 ```
-Once the lifecycle node is setup, user `Ctrl+Shift+C` for _**CALIBRATION**_ of the youBot arm.
-After that use `Ctrl+Shift+A` for activation of _**CONFIGURE**_ node.
+Once the lifecycle node is setup, user `Shift+C` for _**CALIBRATION**_ of the youBot arm.
+After that use `Shift+A` for activation of _**CONFIGURE**_ node.
 (the Lifecycle Controller waits for _10 seconds_, for completion of calibration, otherwise node might exit, and re-run of the node is recommended)
 * In the third terminal, to provide joint angles input (you change the input joint angle values in the 'value' section of the below command, is 2 examples for input being in radians or in degrees) using action server `MoveToJointAngles`:
 ```
@@ -216,8 +216,8 @@ ros2 launch mir_youbot_manipulation mir_youbot_manipulation.launch.py
 source install/local_setup.bash
 ros2 run lifecycle_controller lifecycle_controller --ros-args -p lc_name:=youbot_manipulation_node
 ```
-Once the lifecycle node is setup, user `Ctrl+Shift+C` for _**CALIBRATION**_ of the youBot arm.
-After that use `Ctrl+Shift+A` for activation of _**CONFIGURE**_ node.
+Once the lifecycle node is setup, user `Shift+C` for _**CALIBRATION**_ of the youBot arm.
+After that use `Shift+A` for activation of _**CONFIGURE**_ node.
 (the Lifecycle Controller waits for _10 seconds_, for completion of calibration, otherwise node might exit, and re-run of the node is recommended)
 * In the third terminal, to provide pose as input (you change the input pose and orientation values as shown in the below commands), using action server `MoveToCartesianPose`:
 ```
@@ -243,8 +243,8 @@ ros2 launch mir_youbot_manipulation mir_youbot_manipulation.launch.py
 source install/local_setup.bash
 ros2 run lifecycle_controller lifecycle_controller --ros-args -p lc_name:=youbot_manipulation_node
 ```
-Once the lifecycle node is setup, user `Ctrl+Shift+C` for _**CALIBRATION**_ of the youBot arm.
-After that use `Ctrl+Shift+A` for activation of _**CONFIGURE**_ node.
+Once the lifecycle node is setup, user `Shift+C` for _**CALIBRATION**_ of the youBot arm.
+After that use `Shift+A` for activation of _**CONFIGURE**_ node.
 (the Lifecycle Controller waits for _10 seconds_, for completion of calibration, otherwise node might exit, and re-run of the node is recommended)
 * In the third terminal, provide cartesian pose using action server `MoveUsingJointVelocities`:
 ```
